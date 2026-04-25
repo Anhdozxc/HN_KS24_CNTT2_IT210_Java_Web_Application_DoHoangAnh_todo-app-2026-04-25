@@ -1,0 +1,43 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.4.6'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.dohoanganh'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Spring Web: tạo Controller xử lý HTTP request
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // Spring Data JPA: làm việc với database qua repository
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // Thymeleaf: render HTML template phía server
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+
+    // Validation: dùng @NotBlank, @FutureOrPresent để kiểm tra dữ liệu
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // MySQL Driver: kết nối MySQL database
+    runtimeOnly 'com.mysql:mysql-connector-j'
+
+    // Test
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
